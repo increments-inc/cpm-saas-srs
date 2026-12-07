@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103c39">
+<title>Commercial Property Management SaaS Platform · Software Requirements &amp; Specifications</title>
+<link rel="stylesheet" href="proposal.css">
+<script src="navigation.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to proposal</a>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="#overview" aria-label="Increments Inc. — proposal overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Increments Inc.</a>
+<div class="tools"><button class="print" type="button" hidden aria-label="Print proposal">Print<span class="action-detail"> proposal</span></button></div>
+</div></header>
+<div class="layout">
+<aside><nav aria-label="Proposal navigation">
+<h2 class="nav-title">Table of Contents</h2>
+<details class="nav-menu" open><summary>Table of Contents</summary>
+<div class="nav-links"><a class="overview-link" href="#overview" aria-current="location">Proposal overview</a>
+<ol>
+<li><a href="#1-executive-summary--business-objectives">Executive Summary &amp; Business Objectives</a></li>
+<li><a href="#2-functional-scope-of-v1">Functional Scope of V1</a></li>
+<li><a href="#3-product-design--user-experience">Product Design &amp; User Experience</a></li>
+<li><a href="#4-technical-stack--system-architecture">Technical Stack &amp; System Architecture</a></li>
+<li><a href="#5-database-design--financial-integrity">Database Design &amp; Financial Integrity</a></li>
+<li><a href="#6-security-privacy--reliability">Security, Privacy &amp; Reliability</a></li>
+<li><a href="#7-software-engineering-qa--independent-audit-readiness">Software Engineering, QA &amp; Independent Audit Readiness</a></li>
+<li><a href="#8-eight-week-delivery-roadmap">Eight-Week Delivery Roadmap</a></li>
+<li><a href="#9-fixed-price-milestones--commercial-terms">Fixed-Price Milestones &amp; Commercial Terms</a></li>
+<li><a href="#10-infrastructure--operating-cost-estimates">Infrastructure &amp; Operating Cost Estimates</a></li>
+<li><a href="#11-optional-ai-property-management-assistant">Optional AI Property Management Assistant</a></li>
+<li><a href="#12-developer-confirmation-checklist--rfp-section-7">Developer Confirmation Checklist — RFP Section 7</a></li>
+<li><a href="#13-developer-proposal--quote-summary--rfp-section-8">Developer Proposal &amp; Quote Summary — RFP Section 8</a></li>
+<li><a href="#14-ownership-documentation-handover--warranty">Ownership, Documentation, Handover &amp; Warranty</a></li>
+<li><a href="#15-scope-boundaries-dependencies--change-management">Scope Boundaries, Dependencies &amp; Change Management</a></li>
+<li><a href="#16-about-increments-inc--relevant-experience">About Increments Inc. &amp; Relevant Experience</a></li>
+<li><a href="#17-proposal-acceptance--next-steps">Proposal Acceptance &amp; Next Steps</a></li>
+<li><a href="#18-reference-documents--pricing-sources">Reference Documents &amp; Pricing Sources</a></li>
+</ol>
+
+</div></details>
+</nav></aside>
+<main id="overview" tabindex="-1">
+<div class="cover"><img src="architecture.png" class="cover-art" alt=""><div class="cover-copy">
+<p class="confidential"><strong>Confidential — Client proposal</strong></p>
+<h1>Commercial Property Management SaaS Platform</h1>
+<p class="subtitle">Technical Architecture, Product Development &amp; Commercial Deployment Proposal</p></div></div>
+<section class="edition" aria-labelledby="srs-heading">
+<h2 id="srs-heading">Software Requirements &amp; Specifications</h2>
+<p>Version 1.0 &middot; <time datetime="2026-12-07">7 December 2026</time></p>
+<details id="version-history">
+<summary>Version history</summary>
+<ul>
+<li><strong>v1.0</strong> &middot; <time datetime="2026-12-07">7 December 2026</time> &mdash; Initial edition based on the client proposal submitted for review. Covers V1 requirements, architecture, acceptance criteria, delivery milestones, and commercial terms. <a href="https://github.com/increments-inc/cpm-saas-srs/tree/srs-v1.0">View this edition on GitHub</a>.</li>
+</ul>
+</details>
+</section>
+<dl class="metadata"><div><dt>Prepared for:</dt><dd>Khalid T.</dd></div>
+<div><dt>Prepared by:</dt><dd>Md. Shafiqul Islam (MSI Shamim), Founder &amp; CEO — Increments Inc.</dd></div>
+<div><dt>Date:</dt><dd>7 December 2026</dd></div>
+<div><dt>Proposal version:</dt><dd>1.0</dd></div>
+<div><dt>Status:</dt><dd>Submitted for review and approval</dd></div></dl>
+<div class="commercial"><div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Commercial summary</th>
+<th>Proposed terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery schedule</td>
+<td><strong>8 weeks</strong></td>
+</tr>
+<tr>
+<td>Delivery platform</td>
+<td>Mobile-first bilingual SaaS web application</td>
+</tr>
+<tr>
+<td>Optional AI assistant</td>
+<td>Separate milestone, approximately 1–2 additional weeks. Pricing to be agreed.</td>
+</tr>
+<tr>
+<td>Estimated initial production infrastructure</td>
+<td>USD 85–125/month; USD 1,020–1,500/year, excluding AI and maintenance</td>
+</tr>
+<tr>
+<td>Ownership</td>
+<td>Client-owned source code, infrastructure, database and domain</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Fixed-price milestones through Upwork</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<section class="chapter" aria-labelledby="1-executive-summary--business-objectives"><h2 id="1-executive-summary--business-objectives">1. Executive Summary &amp; Business Objectives</h2>
+<p>Increments Inc. proposes to design, engineer and deploy a commercial property management SaaS platform for landlords and property management companies, initially focused on Oman and designed to support other markets in the Gulf region and internationally.</p>
+<p>The objective is to deliver a reliable, maintainable business product that enables customers to move away from spreadsheets and fragmented tools. The platform will centralize portfolio management, lease administration, rent collection records, post-dated cheques, expenses, document management, reporting and operational reminders. It will also provide the platform owner with the administrative controls necessary to onboard and manage paying business customers.</p>
+<p>The revised quotation reflects the complete seven-page <strong>Property Management SaaS Platform — Final V1 Specification</strong>, including its commercial SaaS architecture, bilingual requirements, financial workflows and Super Admin functionality. It supersedes the earlier quotation for a lean property management website once accepted by both parties.</p>
+<h3>1.1 Business outcomes</h3>
+<ul>
+<li>Reduce manual administrative work and improve visibility of rental obligations, payments and expenses.</li>
+<li>Simplify adoption for landlords and staff currently using Excel.</li>
+<li>Enable self-serve registration, workspace onboarding and manual subscription activation based on portfolio size.</li>
+<li>Give the platform owner a clear view of customers, unit counts, inquiries and account status.</li>
+<li>Establish a secure, extensible technical foundation that independent specialists can inspect and future developers can maintain.</li>
+</ul>
+<p>V1 is a commercial launch release, subject to agreed acceptance tests and deployment readiness checks. It is not a disposable prototype or a proprietary website-builder implementation. Commercial success, regulatory certification and uninterrupted availability are not guaranteed by software development alone.</p>
+</section>
+<section class="chapter" aria-labelledby="2-functional-scope-of-v1"><h2 id="2-functional-scope-of-v1">2. Functional Scope of V1</h2>
+<h3>2.1 Public website and customer acquisition</h3>
+<ul>
+<li>Bilingual marketing homepage with product benefits, feature overview, sign-up, login and an interactive unit-based pricing display.</li>
+<li>Demo preview using synthetic sample data, with no access to real customer records.</li>
+<li>Demo and subscription inquiry forms capturing name, company or portfolio, email, phone/WhatsApp, estimated units and preferred currency.</li>
+<li>Inquiry delivery to the Super Admin panel and notification to the platform owner.</li>
+<li>Pricing tiers supplied or approved by the client; no arbitrary portfolio cap, including support for portfolios of 200+ units within infrastructure capacity.</li>
+</ul>
+<h3>2.2 Authentication, workspaces and team access</h3>
+<ul>
+<li>Secure email/password registration, email verification, login, logout and password recovery.</li>
+<li>Self-serve creation of isolated landlord/company workspaces and selection of language and operating currency.</li>
+<li>Membership in multiple workspaces with a secure workspace switcher.</li>
+<li>Email invitations and role-based permissions; server-side authorization for every protected operation.</li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platform Super Admin</td>
+<td>Platform customer directory, inquiries, billing status, trial controls and operational metrics; no default unrestricted access to tenant financial records</td>
+</tr>
+<tr>
+<td>Workspace Owner / Admin</td>
+<td>Full workspace management, settings and team access</td>
+</tr>
+<tr>
+<td>Manager / Staff</td>
+<td>Properties, units, tenants, leases, payments, cheque status and expenses</td>
+</tr>
+<tr>
+<td>Accountant / Viewer</td>
+<td>Read-only access and authorized PDF/Excel exports</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 Portfolio, tenants and leases</h3>
+<ul>
+<li>Create and manage properties/buildings and units, including rates, unit types and occupancy status (Occupied, Vacant, Under Turnover).</li>
+<li>Tenant profiles, contact information, identity/company references, contract dates, rental frequency, deposits and optional municipality references.</li>
+<li>Lease creation, renewal/turnover history and association of documents with the appropriate records.</li>
+<li>Secure upload and retrieval of contracts, identity documents and relevant attachments.</li>
+<li>Monthly rent schedules and visibility of current and historical tenancy records.</li>
+</ul>
+<h3>2.4 Rent and post-dated cheque management</h3>
+<ul>
+<li>Record bank transfers, cash and post-dated cheques; no online payment processing in V1.</li>
+<li>Store cheque number, bank name, amount, due date and status.</li>
+<li>Support Upcoming, Deposited, Cleared and Bounced statuses with authorized one-tap actions and status-change audit history.</li>
+<li>Distinguish actual cleared receipts from pending or bounced cheques in dashboards and statements.</li>
+<li>Allocate advance or arrears lump-sum payments across individual monthly rent entries, preserving one original payment receipt and avoiding double-counting.</li>
+<li>Support manual month-range selection or chronological allocation, with validation and traceable corrections.</li>
+</ul>
+<h3>2.5 Unit and building expenses</h3>
+<ul>
+<li>Record unit-level and building-level expenses, with category, vendor, date, amount and optional VAT information.</li>
+<li>Upload photo or PDF receipts and associate them with the appropriate expense.</li>
+<li>Filter expenses by property, unit, category and date range; include relevant totals in reports.</li>
+<li>VAT is captured for recordkeeping; automated tax filing and full accounting are excluded.</li>
+</ul>
+<h3>2.6 Dashboard, reports and automated reminders</h3>
+<ul>
+<li>Clear summary cards for units, occupancy, rental obligations, cleared receipts, overdue amounts, pending/bounced cheques and expenses.</li>
+<li>Action queue for upcoming cheque dates, overdue rent, bounced cheques and expiring leases.</li>
+<li>Automated email and in-app reminders for applicable landlord and staff accounts, using the agreed reminder schedule and Oman-local business dates.</li>
+<li>Filterable property/building/unit and date-range financial, rent and cheque statements, with monthly, quarterly and yearly views.</li>
+<li>Downloadable PDF and Excel (.xlsx) reports, localized for the selected language and workspace currency.</li>
+</ul>
+<h3>2.7 Standardized Excel data onboarding</h3>
+<p>A downloadable .xlsx template will support importing the following data with row-level validation before committing records:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Template sheet</th>
+<th>Fields and validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Properties &amp; Units</td>
+<td>Property_Name, Property_Type, City_Area, Unit_Number, Unit_Type, Status; creates new properties as appropriate and prevents duplicate unit numbers within a property</td>
+</tr>
+<tr>
+<td>Tenants &amp; Leases</td>
+<td>Property_Name, Unit_Number, Tenant_Full_Name, Phone, Email, ID_or_CR, Lease_Start, Lease_End, Rent_Amount, Frequency, Deposit, Municipality_Ref; validates references, dates and currency precision</td>
+</tr>
+<tr>
+<td>Opening Rent &amp; Cheques</td>
+<td>Property_Name, Unit_Number, Due_Date, Amount, Method, Cheque_Number, Bank_Name, Status; validates lease links, required dates, payment methods and cheque status</td>
+</tr>
+</tbody>
+</table></div>
+<p>The import process will show validation errors before changes are applied. The original source spreadsheet will remain unchanged. The client will provide representative spreadsheet fields and anonymized sample rows to confirm mapping. Arbitrary legacy formats, extensive cleansing and custom migration scripts are outside the standardized import scope unless separately agreed.</p>
+<h3>2.8 Super Admin and subscription operations</h3>
+<ul>
+<li>Workspace directory with owner contact information, registration date, last login, property count and exact unit count.</li>
+<li>Platform-level metrics for workspaces, active units, trials and active accounts.</li>
+<li>Manage demo and subscription leads through New, Contacted and Converted stages.</li>
+<li>Set workspace billing status to Trial, Active, Past Due or Suspended; manually extend trials and maintain plan notes and optional contractual unit limits.</li>
+<li>Calculate/display applicable unit-based pricing using client-approved tiers; provide Subscribe/Upgrade inquiry flow.</li>
+<li>Enforce agreed account-status access rules. Subscription payment and activation are handled manually by the platform owner; automated recurring billing is excluded.</li>
+</ul>
+<h3>2.9 Bilingual and multi-currency support</h3>
+<p>English (LTR) and Arabic (RTL) are supported across the public website, registration, workspace interfaces, Super Admin, reminders and reports. Language switching includes navigation, alignment and layout direction, not merely text substitution. User-entered business data is not automatically translated.</p>
+<p>Each workspace has one operating currency, selected from OMR, AED, SAR, QAR, KWD, BHD, USD, EUR and GBP. OMR, KWD and BHD use three decimal places; the remaining listed currencies use two. No live exchange rates or mixed-currency consolidation is included. Currency changes after financial records exist must follow agreed safeguards to avoid reinterpretation of historical amounts.</p>
+</section>
+<section class="chapter" aria-labelledby="3-product-design--user-experience"><h2 id="3-product-design--user-experience">3. Product Design &amp; User Experience</h2>
+<p>The project will follow a design-first process using Figma. The interface will take inspiration from Landlord Studio's simplicity and ease of use, while maintaining an original visual identity appropriate for the client's commercial product.</p>
+<p>The design deliverables include a reusable design system, typography and color tokens, responsive components, key screens and interaction flows, and a clickable prototype covering the principal workflows in English and Arabic. Mobile views will be designed around 375–390 px widths, with tablet and desktop adaptations.</p>
+<p>The client will review and approve the main user journeys and visual direction before full implementation. Two consolidated design feedback rounds are included. Implementation will follow the approved design, with necessary accessibility, responsive and technical adjustments communicated during development.</p>
+</section>
+<section class="chapter" aria-labelledby="4-technical-stack--system-architecture"><h2 id="4-technical-stack--system-architecture">4. Technical Stack &amp; System Architecture</h2>
+<h3>4.1 Proposed technology stack</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI/UX</td>
+<td>Figma</td>
+<td>Design system and interactive prototype</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>Next.js, React, TypeScript, Tailwind CSS</td>
+<td>Responsive public website and authenticated application</td>
+</tr>
+<tr>
+<td>Localization</td>
+<td>Structured translation dictionaries and RTL-aware CSS</td>
+<td>English/Arabic layouts and localized formatting</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>NestJS, TypeScript, REST API</td>
+<td>Modular business logic and permission enforcement</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL with Prisma ORM and versioned migrations</td>
+<td>Relational records, transactional accounting logic and data integrity</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Secure server-managed session or token-based authentication</td>
+<td>Identity, password recovery and access control</td>
+</tr>
+<tr>
+<td>File storage</td>
+<td>Private S3-compatible object storage</td>
+<td>Contracts, identity documents, receipts and backups as appropriate</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Scheduled backend jobs and persistent job records</td>
+<td>Reminders, retries and duplicate prevention</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Transactional email provider (e.g., Resend or approved equivalent)</td>
+<td>Invitations, authentication and reminders</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Server-side PDF generation and .xlsx exports</td>
+<td>Bilingual, precise financial reports</td>
+</tr>
+<tr>
+<td>Engineering</td>
+<td>GitHub, Docker, CI/CD, OpenAPI documentation</td>
+<td>Repeatable deployment and maintainability</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Structured logs, error tracking and health checks</td>
+<td>Operational visibility and incident diagnosis</td>
+</tr>
+</tbody>
+</table></div>
+<p>The NestJS stack aligns with the client's RFP recommendation and allows TypeScript to be used across the frontend and backend. Specific package choices and supported versions will be recorded during architectural planning.</p>
+<h3>4.2 Architecture and deployment model</h3>
+<p>The application will use a modular monolith rather than unnecessary microservices for V1. The frontend communicates with the authenticated API; domain modules handle workspaces, portfolios, leases, finance, reports, reminders and administration. PostgreSQL is the authoritative source of structured data. Private object storage holds uploaded documents. Background tasks deliver notifications and perform scheduled checks without blocking normal application requests.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser / Next.js</td>
+<td>Public site, landlord workspace, Super Admin interface</td>
+</tr>
+<tr>
+<td>NestJS API</td>
+<td>Authentication, authorization, validation, domain services and exports</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Tenant-scoped records, transactions, audit history and job state</td>
+</tr>
+<tr>
+<td>Object storage</td>
+<td>Private uploads and authorized, time-limited downloads</td>
+</tr>
+<tr>
+<td>Scheduled jobs / email</td>
+<td>Reminder processing, retries and delivery tracking</td>
+</tr>
+<tr>
+<td>CI/CD and monitoring</td>
+<td>Automated checks, deployment, error logs and service health</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.3 Multi-tenant isolation and scalability</h3>
+<ul>
+<li>Shared PostgreSQL infrastructure with a workspace identifier on tenant-owned records, tenant-scoped queries, composite constraints and authorization checks; database row-level security will be used as an additional protection for tenant-scoped tables where supported by the agreed access model.</li>
+<li>Workspace membership is verified on the server for requests, reports, imports, background jobs and document retrieval; workspace identifiers supplied by the browser are not trusted without authorization.</li>
+<li>Pagination, indexed queries, bounded import/export operations and separation of file storage from the database.</li>
+<li>A documented path to increase compute, database capacity and background worker resources as customers grow. No unlimited traffic or specific concurrent-user capacity is promised without measured load testing.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="5-database-design--financial-integrity"><h2 id="5-database-design--financial-integrity">5. Database Design &amp; Financial Integrity</h2>
+<h3>5.1 Principal data entities</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Main records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and access</td>
+<td>Users, workspaces, memberships, invitations, roles</td>
+</tr>
+<tr>
+<td>Portfolio</td>
+<td>Properties, units, tenants, leases, lease history, documents</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Rent installments, payment receipts, payment allocations, cheque records, cheque status history, expenses and attachments</td>
+</tr>
+<tr>
+<td>Commercial operations</td>
+<td>Pricing tiers, inquiries, workspace subscription status and trial records</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Notifications, scheduled jobs, import batches and audit events</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5.2 Financial accuracy principles</h3>
+<ul>
+<li>Use PostgreSQL fixed-precision numeric values and decimal-safe arithmetic; never use binary floating-point for authoritative financial calculations.</li>
+<li>Validate currency-specific precision consistently in forms, imports, APIs, calculations, dashboards and exports. Preserve currency codes with financial records.</li>
+<li>Separate scheduled rent obligations, actual receipts, payment allocation records and cheque status events. A receipt must not be duplicated simply because it covers several months.</li>
+<li>Apply allocation changes transactionally with database constraints, concurrency controls and idempotency safeguards for repeated actions.</li>
+<li>Pending or bounced cheques do not count as cleared cash. Changes to clearing status trigger recalculation of affected rent and cash totals; reversals and corrections retain traceable history.</li>
+<li>Calculate financial aggregates using deterministic database/business logic, not AI-generated arithmetic. Separate receipt/cash dates from the rent months to which the money is allocated.</li>
+</ul>
+<h3>5.3 Illustrative acceptance example</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align:right">Expected value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace currency</td>
+<td style="text-align:right">OMR</td>
+</tr>
+<tr>
+<td>Monthly rent</td>
+<td style="text-align:right">100.000</td>
+</tr>
+<tr>
+<td>Single payment covering six months</td>
+<td style="text-align:right">600.000</td>
+</tr>
+<tr>
+<td>Number of original payment receipts</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Number of allocation entries</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Allocation per month</td>
+<td style="text-align:right">100.000</td>
+</tr>
+<tr>
+<td>Total allocated</td>
+<td style="text-align:right">600.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the receipt is a post-dated cheque, the pending amount remains separately visible until cleared. The cash receipt appears once in cleared cash-flow totals after clearing, while six monthly rent entries reflect their respective allocation. A bounce or reversal updates the derived payment status without erasing the original event history.</p>
+</section>
+<section class="chapter" aria-labelledby="6-security-privacy--reliability"><h2 id="6-security-privacy--reliability">6. Security, Privacy &amp; Reliability</h2>
+<p>Security is a core part of the development process because the application will hold financial records, tenancy contracts and personal information belonging to multiple independent companies.</p>
+<h3>6.1 Security controls</h3>
+<ul>
+<li>TLS/HTTPS, secure session handling, strong password hashing, password reset safeguards, rate limiting and server-side authorization.</li>
+<li>Role and workspace isolation tests, restricted administrative routes, least-privilege access and MFA for infrastructure administrator accounts where supported.</li>
+<li>Input validation and parameterized database access; appropriate protections against injection, cross-site scripting, CSRF and unauthorized direct object access.</li>
+<li>Private file buckets, authorized short-lived download links, file type and size restrictions, and upload validation. The need for managed malware scanning will be evaluated with the selected provider; paid scanning services are operational costs.</li>
+<li>Encryption at rest using supported provider controls; secrets stored outside Git repositories and separated by environment.</li>
+<li>Security-relevant audit events for cheque status changes, membership/permission changes and key administrative actions, with access restrictions and retention settings.</li>
+<li>Dependency and secret scanning, secure configuration review and patching of identified in-scope vulnerabilities before launch.</li>
+</ul>
+<h3>6.2 Privacy and hosting jurisdiction</h3>
+<p>Production infrastructure, storage, backups and email processing locations will be selected with the client before any real tenant data is uploaded. Oman's Personal Data Protection Law and its executive regulation impose conditions on personal-data transfers outside Oman, including consent and safeguards, with additional requirements for sensitive data where applicable. The client should confirm lawful processing, retention, notices, required approvals and hosting jurisdiction with qualified local counsel. Increments Inc. will implement agreed technical controls; this proposal is not a legal compliance certification.</p>
+<p>Development and demo environments will use synthetic or appropriately anonymized data. Real customer records will not be sent to an AI provider for the base product.</p>
+<h3>6.3 Operational resilience</h3>
+<ul>
+<li>Separate staging and production configuration, with production data access restricted.</li>
+<li>Automated database backup policy and point-in-time recovery where supported by the selected plan; independent encrypted backup exports and a documented recovery procedure.</li>
+<li>Pre-launch restoration test, deployment rollback procedure, health checks and error alerts.</li>
+<li>Scheduled reminders use persistent job state, retry handling and duplicate-prevention keys; failed delivery attempts are logged for follow-up.</li>
+<li>Initial recovery targets proposed for approval: RPO up to 24 hours and RTO up to 8 hours for ordinary recoverable incidents, subject to provider capability, backup tests and availability of operational support. These are design targets, not a contractual uptime SLA.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="7-software-engineering-qa--independent-audit-readiness"><h2 id="7-software-engineering-qa--independent-audit-readiness">7. Software Engineering, QA &amp; Independent Audit Readiness</h2>
+<p>The product will be developed as an inspectable, maintainable codebase with explicit business rules. Engineering decisions, review, testing and release approval remain the developer's responsibility regardless of whether AI-assisted coding tools are used. Generated code is not a substitute for technical review or testing. Client confidential data and credentials will not be submitted to external coding services without authorization.</p>
+<h3>7.1 Engineering standards</h3>
+<ul>
+<li>Modular, typed code; consistent naming; documented architecture and critical domain logic.</li>
+<li>Git-based version history, meaningful commits, reviewed changes, dependency lockfiles and reproducible installation instructions.</li>
+<li>Versioned database migrations, API documentation, linting, type checks, automated tests and continuous integration before release.</li>
+<li>No proprietary code-generation platform or developer-owned infrastructure required to run the delivered system.</li>
+</ul>
+<h3>7.2 Acceptance and QA plan</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Test area</th>
+<th>Evidence / expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and authorization</td>
+<td>Registration, recovery, invitations, role enforcement and denied cross-workspace access</td>
+</tr>
+<tr>
+<td>Financial integrity</td>
+<td>Exact OMR/KWD/BHD precision; partial and multi-month allocations; clearing, bouncing and reversal scenarios; reconciled reports</td>
+</tr>
+<tr>
+<td>Excel onboarding</td>
+<td>Valid sample imports, duplicate prevention, invalid row reporting and preservation of original spreadsheets</td>
+</tr>
+<tr>
+<td>Reports and files</td>
+<td>Correct totals, filters, Arabic PDF rendering, Excel export, private document access and file validation</td>
+</tr>
+<tr>
+<td>Localization and responsive design</td>
+<td>English/Arabic layout switching, RTL forms and navigation, representative mobile/tablet/desktop browser checks</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>Correct recipients, due-date handling, duplicate prevention and delivery failure handling</td>
+</tr>
+<tr>
+<td>SaaS administration</td>
+<td>Workspace counts, status controls, subscription inquiry lifecycle and trial extension</td>
+</tr>
+<tr>
+<td>Reliability and security</td>
+<td>CI results, dependency scans, baseline load tests, recovery exercise and access-control regression checks</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agreed representative datasets will include a workspace with at least 200 units and sample financial records. Performance thresholds and expected concurrent usage will be agreed in Week 1 and measured against the chosen infrastructure. Findings and known limitations will be documented; no release will be represented as defect-free or independently certified without evidence.</p>
+<h3>7.3 Independent technical review</h3>
+<p>The client may appoint an outsourced specialist to inspect the architecture, repositories, database schema, test evidence, deployment configuration and documentation. Increments Inc. will provide reasonable clarification and cooperate with the review, preferably through restricted read-only access or staging credentials.</p>
+<p>The final milestone includes one consolidated review cycle and remediation of reproducible issues that breach the agreed V1 scope or acceptance criteria. Independent auditor fees, formal penetration-testing certification, additional audit rounds and new functionality requested by reviewers are excluded from the fixed price. Release-blocking security and financial-integrity defects identified within agreed scope will be addressed before acceptance.</p>
+</section>
+<section class="chapter" aria-labelledby="8-eight-week-delivery-roadmap"><h2 id="8-eight-week-delivery-roadmap">8. Eight-Week Delivery Roadmap</h2>
+<p>The schedule is measured from contract activation, receipt of the necessary access and initial requirements. Milestones are planned sequentially with overlapping testing and preparation as appropriate.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Planned work</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Discovery, data model, financial rules, security design and owner-account setup</td>
+<td>Architecture outline, data model and UX direction</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Figma design system, English/Arabic key screens and prototype</td>
+<td>Client-reviewed and approved design</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SaaS foundation, authentication, workspaces, roles, currency settings and Super Admin foundation</td>
+<td>Working authenticated staging application</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Properties, units, tenants, leases, documents and Excel onboarding</td>
+<td>Portfolio management and validated import</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rent ledger, post-dated cheques, allocation rules and opening balances</td>
+<td>Financial workflow and dashboard foundation</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Expenses, receipts, reporting and reminder development</td>
+<td>Expense module and report/reminder functionality</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Complete exports, reminders, public website, pricing and subscription inquiries</td>
+<td>Feature-complete staging release</td>
+</tr>
+<tr>
+<td>8</td>
+<td>End-to-end QA, review, security remediation, deployment and handover</td>
+<td>Production release, test evidence and documentation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Client review, acceptance and third-party audit timing may affect the final calendar date. Scope additions will be scheduled through written change approval rather than compromising testing.</p>
+</section>
+<section class="chapter" aria-labelledby="9-fixed-price-milestones--commercial-terms"><h2 id="9-fixed-price-milestones--commercial-terms">9. Fixed-Price Milestones &amp; Commercial Terms</h2>
+<p>V1 covers all 13 RFP capabilities. The six milestone structure below maps directly to the RFP, with design added to the foundation milestone.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Deliverables</th>
+<th>Schedule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 — Planning, Figma &amp; SaaS Foundation</td>
+<td>Architecture, approved bilingual Figma, auth, workspace/roles, Super Admin foundation and currency setup</td>
+<td>Weeks 1–3</td>
+</tr>
+<tr>
+<td>M2 — Portfolio &amp; Onboarding</td>
+<td>Properties, units, tenants, leases, history, documents and validated Excel template import</td>
+<td>Week 4</td>
+</tr>
+<tr>
+<td>M3 — Rent &amp; Cheques</td>
+<td>Rent ledger, transfers/cash, cheque lifecycle, audit log, multi-month allocation, opening balances and dashboard cards</td>
+<td>Week 5</td>
+</tr>
+<tr>
+<td>M4 — Expenses &amp; Receipts</td>
+<td>Unit/building expenses, categories, VAT field and receipt uploads</td>
+<td>Week 6</td>
+</tr>
+<tr>
+<td>M5 — Reports &amp; Reminders</td>
+<td>PDF/Excel exports, dashboard analytics and automated email/in-app alerts</td>
+<td>Weeks 6–7</td>
+</tr>
+<tr>
+<td>M6 — Public Website &amp; Commercial Release</td>
+<td>Homepage, pricing, demo/inquiry, final QA, audit cooperation, deployment and handover</td>
+<td>Weeks 7–8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>Complete V1</strong></td>
+<td><strong>8 weeks</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>To preserve the design-first approach, M1 may be split into two Upwork escrow milestones if preferred: <strong>M1a — Planning &amp; Figma (Weeks 1–2)</strong> and <strong>M1b — SaaS Foundation (Week 3)</strong>.</p>
+<p>All payments are through Upwork fixed-price milestones. Each milestone is funded before work on that milestone and released after its agreed deliverable is submitted, tested and approved. The client receives demonstrations, repository progress and applicable acceptance evidence. Third-party infrastructure, domain, AI consumption, independent auditor fees, taxes or platform charges applicable to the client are not included in the development fee.</p>
+</section>
+<section class="chapter" aria-labelledby="10-infrastructure--operating-cost-estimates"><h2 id="10-infrastructure--operating-cost-estimates">10. Infrastructure &amp; Operating Cost Estimates</h2>
+<h3>10.1 Illustrative managed-cloud launch budget</h3>
+<p>The following estimate is an example for an initial low-traffic commercial launch, using published managed-cloud rates where available. Render, S3-compatible storage and transactional email are illustrative providers, not a binding hosting decision. Hosting region, data residency, processor agreements and real usage must be approved before production provisioning.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Example configuration</th>
+<th style="text-align:right">Monthly estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed hosting workspace</td>
+<td>Render Pro (collaborator access and production tooling)</td>
+<td style="text-align:right">$25</td>
+</tr>
+<tr>
+<td>Next.js frontend</td>
+<td>Paid 512 MB service</td>
+<td style="text-align:right">$7</td>
+</tr>
+<tr>
+<td>NestJS backend</td>
+<td>Paid 2 GB service</td>
+<td style="text-align:right">$25</td>
+</tr>
+<tr>
+<td>Managed PostgreSQL</td>
+<td>1 GB RAM compute</td>
+<td style="text-align:right">$19</td>
+</tr>
+<tr>
+<td>Database disk</td>
+<td>Approx. 10 GB at $0.30/GB</td>
+<td style="text-align:right">$3</td>
+</tr>
+<tr>
+<td>Private object storage</td>
+<td>Initial document/receipt volume and operations</td>
+<td style="text-align:right">$1–5</td>
+</tr>
+<tr>
+<td>Transactional email</td>
+<td>Resend free tier or paid Pro</td>
+<td style="text-align:right">$0–20</td>
+</tr>
+<tr>
+<td>Scheduled jobs</td>
+<td>Lightweight cron/reminder execution</td>
+<td style="text-align:right">$1–5</td>
+</tr>
+<tr>
+<td>Backup exports and monitoring</td>
+<td>Initial allowance beyond included provider features</td>
+<td style="text-align:right">$3–10</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Annual renewal amortized monthly</td>
+<td style="text-align:right">$1–2.50</td>
+</tr>
+<tr>
+<td><strong>Estimated monthly total (rounded)</strong></td>
+<td><strong>Initial production environment</strong></td>
+<td style="text-align:right"><strong>$85–125</strong></td>
+</tr>
+<tr>
+<td><strong>Estimated annual total (rounded)</strong></td>
+<td><strong>12 months</strong></td>
+<td style="text-align:right"><strong>$1,020–1,500</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The example assumes modest traffic and document volume, no paid staging environment running continuously, limited background-job execution, and standard domain renewal. Email free-tier limits (3,000/month and 100/day) may be insufficient once automated reminders grow. Provider usage, bandwidth, paid monitoring, malware scanning, taxes and additional environments may increase costs. A separate continuously running staging environment, higher availability, regional hosting requirements or higher storage/traffic may require additional budget.</p>
+<h3>10.2 Production growth and cost controls</h3>
+<p>At launch, infrastructure can be upgraded independently based on measured API latency, memory, database load, storage and email usage. An initial growth-stage planning allowance of <strong>$150–300+/month</strong> may be appropriate for additional compute, a larger database, paid email, dedicated workers or staging; this is a budget allowance, not a capacity guarantee or vendor quote.</p>
+<p>Client-owned provider accounts will receive billing alerts where supported. Paid services will be provisioned with client approval, and production-grade resources activated when needed. The client pays infrastructure providers directly. Ongoing managed maintenance and operational response are not included after the warranty period unless contracted separately.</p>
+</section>
+<section class="chapter" aria-labelledby="11-optional-ai-property-management-assistant"><h2 id="11-optional-ai-property-management-assistant">11. Optional AI Property Management Assistant</h2>
+<p><strong>Optional development fee: To be agreed</strong><br>
+<strong>Estimated additional schedule:</strong> 1–2 weeks, subject to base-system readiness and separate approval.</p>
+<h3>11.1 Proposed functionality</h3>
+<p>A read-only conversational assistant embedded in the landlord workspace, capable of answering supported questions in English and Arabic using authorized structured application data.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Example question</th>
+<th>Expected functionality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What are the total expenses for Unit 101 this year?</td>
+<td>Retrieve the authorized unit and calculate the exact expense total for the selected period</td>
+</tr>
+<tr>
+<td>Which units have contracts expiring this month?</td>
+<td>List matching leases and relevant expiry dates</td>
+</tr>
+<tr>
+<td>How much rent is overdue?</td>
+<td>Retrieve outstanding rent based on deterministic ledger calculations</td>
+</tr>
+<tr>
+<td>Which cheques are due or bounced?</td>
+<td>Return the authorized cheque records and statuses</td>
+</tr>
+<tr>
+<td>What was the cleared rental income last month?</td>
+<td>Query cleared receipts over the specified date range</td>
+</tr>
+</tbody>
+</table></div>
+<h3>11.2 Security and accuracy architecture</h3>
+<p>The language model interprets questions and invokes a restricted set of backend functions. All actual financial calculations, filtering and authorization occur in the application API/database. The assistant will not execute unrestricted model-generated SQL, bypass workspace membership, read across customers or modify financial records. Responses will include the relevant date range, currency and supporting record references where applicable; ambiguous requests will request clarification rather than fabricate numbers.</p>
+<p>Only the minimum necessary data will be shared with the approved model provider. No tenant identity document content or unnecessary personally identifiable information is included. The feature includes usage limits, error handling and representative tests against known database results. The client must approve the provider and applicable data-transfer terms before activation. AI responses can be imperfect; authoritative financial reports remain the source of record.</p>
+<h3>11.3 Illustrative recurring AI usage costs</h3>
+<p>For budgeting, an example economical model is OpenAI GPT-5.4 mini, using an illustrative rate of $1.50 per million input tokens and $9 per million output tokens as a conservative planning assumption. Assuming 2,000 input tokens and 500 output tokens per complete question (including tool context), the estimated model charge is $0.0075 per question.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Monthly questions</th>
+<th style="text-align:right">Example model charge/month</th>
+<th style="text-align:right">Example model charge/year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">$7.50</td>
+<td style="text-align:right">$90</td>
+</tr>
+<tr>
+<td style="text-align:right">5,000</td>
+<td style="text-align:right">$37.50</td>
+<td style="text-align:right">$450</td>
+</tr>
+<tr>
+<td style="text-align:right">10,000</td>
+<td style="text-align:right">$75.00</td>
+<td style="text-align:right">$900</td>
+</tr>
+</tbody>
+</table></div>
+<p>Actual cost depends on the selected model, pricing tier, conversation length, tool calls, retries, reasoning tokens and regional processing requirements. These costs are separate from the base infrastructure and optional development fee. The production implementation will use a client-owned API account with usage quotas. Voice AI, document OCR/RAG, autonomous write actions, arbitrary analysis and model training are outside the optional assistant scope.</p>
+</section>
+<section class="chapter" aria-labelledby="12-developer-confirmation-checklist--rfp-section-7"><h2 id="12-developer-confirmation-checklist--rfp-section-7">12. Developer Confirmation Checklist — RFP Section 7</h2>
+<p>The following confirmations correspond to all 13 items of the client's required checklist. They are proposed contractual deliverables, not a claim that the system is already implemented.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Required V1 capability</th>
+<th>Confirm</th>
+<th>Developer notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Full ownership from Day 1</td>
+<td>Yes</td>
+<td>Client-owned GitHub, hosting and PostgreSQL accounts from initiation; actual paid production resources activated as agreed.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Mobile-first responsive web UI</td>
+<td>Yes</td>
+<td>Figma-first design, mobile/tablet/desktop testing.</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Bilingual Arabic RTL and English LTR</td>
+<td>Yes</td>
+<td>Full interface direction switching across public, workspace, admin and reports.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Three-decimal OMR and multi-currency formatting</td>
+<td>Yes</td>
+<td>OMR/KWD/BHD use 3 decimals per RFP Section 3.4; other listed currencies use 2. No FX conversion.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Self-serve sign-up and isolated workspaces</td>
+<td>Yes</td>
+<td>Workspace membership, switching, invitations and role-based server-side access.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Standardized Excel import</td>
+<td>Yes</td>
+<td>Downloadable .xlsx template, validated portfolio/lease/opening-balance import.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Post-dated cheque workflow</td>
+<td>Yes</td>
+<td>Upcoming, Deposited, Cleared, Bounced; status audit log and separate cash totals.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Multi-month payment allocation</td>
+<td>Yes</td>
+<td>Advance/arrears allocation against monthly rent records without double-counting.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Unit and building expenses</td>
+<td>Yes</td>
+<td>Categories, vendors, optional VAT, photo/PDF receipts and allocation.</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>PDF and Excel reports</td>
+<td>Yes</td>
+<td>Financial and rent/cheque exports with property/date filters and localized presentation.</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>Email and in-app reminders</td>
+<td>Yes</td>
+<td>Overdue rent, bounced/upcoming cheques and expiring leases; scheduled delivery and tracking.</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Super Admin control panel</td>
+<td>Yes</td>
+<td>Customer directory, live unit counts, inquiries, trial and subscription status controls.</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>Public homepage and unit-based pricing</td>
+<td>Yes</td>
+<td>Bilingual site, sign-up/login, sample demo preview, pricing and subscription inquiry.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" aria-labelledby="13-developer-proposal--quote-summary--rfp-section-8"><h2 id="13-developer-proposal--quote-summary--rfp-section-8">13. Developer Proposal &amp; Quote Summary — RFP Section 8</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Proposal field</th>
+<th>Developer entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Developer / Agency Name</td>
+<td>Md. Shafiqul Islam — Increments Inc.</td>
+</tr>
+<tr>
+<td>Proposed Tech Stack</td>
+<td>Next.js, TypeScript, NestJS, PostgreSQL, private object storage, Docker and GitHub CI/CD</td>
+</tr>
+<tr>
+<td>Total Estimated Timeline</td>
+<td><strong>8 weeks</strong></td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Weeks 1–3</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Week 4</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Week 5</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Week 6</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Weeks 6–7</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Weeks 7–8</td>
+</tr>
+<tr>
+<td>Optional AI Assistant (excluded from V1)</td>
+<td>Approximately 1–2 additional weeks</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" aria-labelledby="14-ownership-documentation-handover--warranty"><h2 id="14-ownership-documentation-handover--warranty">14. Ownership, Documentation, Handover &amp; Warranty</h2>
+<h3>14.1 Ownership and accounts</h3>
+<p>The client retains 100% ownership of the project-specific deliverables upon payment under the agreed Upwork contract, including source code, Figma design deliverables, database structure and documentation. Third-party open-source libraries remain governed by their respective licenses. No exclusive ownership of third-party libraries or services is implied.</p>
+<p>The client will create or designate GitHub, hosting, database, object storage, domain/DNS and transactional email accounts, with the developer invited through individual access permissions. The repository and infrastructure setup will be client-owned from Day 1; paid resources are activated with approval. No production account will depend on the developer's personal subscription or payment method.</p>
+<h3>14.2 Final handover package</h3>
+<ul>
+<li>Complete frontend/backend source repositories, versioned migrations and dependency manifests.</li>
+<li>Figma source/design system and editable project-specific assets.</li>
+<li>Architecture overview, entity relationship diagram and API documentation.</li>
+<li>Setup instructions, environment variable templates without embedded secrets, deployment configuration and operational runbook.</li>
+<li>Backup, recovery and rollback instructions, test results, known limitations and release notes.</li>
+<li>Admin and landlord user guidance, Excel templates and a handover walkthrough.</li>
+<li>Client-controlled credentials, configuration and data export instructions; removal or reduction of developer access upon completion as requested.</li>
+</ul>
+<h3>14.3 Proposed post-launch warranty</h3>
+<p>A <strong>30-calendar-day defect warranty</strong> starts after final acceptance and production handover. It covers reproducible defects in delivered V1 functionality against agreed requirements, without additional development fees. It does not cover new features, changes by other parties, third-party outages, data-entry mistakes, vendor price changes or ongoing 24/7 monitoring. Longer maintenance, service-level commitments and feature development can be contracted separately.</p>
+</section>
+<section class="chapter" aria-labelledby="15-scope-boundaries-dependencies--change-management"><h2 id="15-scope-boundaries-dependencies--change-management">15. Scope Boundaries, Dependencies &amp; Change Management</h2>
+<h3>15.1 Explicit V1 exclusions</h3>
+<p>As defined in the client RFP, online card payment gateways and automated recurring billing, tenant self-service portals and tenant-submitted maintenance tickets, native mobile apps, live FX feeds and full double-entry general ledger accounting are deferred. Public property listings/marketing marketplaces, additional integrations, arbitrary data migrations, independent audit fees and the optional AI assistant are also outside the V1 scope.</p>
+<h3>15.2 Client dependencies and decisions</h3>
+<ul>
+<li>Provide account access, branding assets, product name/domain, subscription pricing rules and representative spreadsheet fields at kickoff.</li>
+<li>Approve English/Arabic terminology, translations and local financial/business rules, including reminder lead times, allocation edge cases and account suspension behavior. Increments Inc. will implement bilingual interfaces; certified translation and legal review are not included.</li>
+<li>Approve data residency and provider choices, provide privacy/terms content or have it reviewed locally, and supply anonymized test records where needed.</li>
+<li>Provide consolidated feedback and acceptance within an agreed review window (proposed: two business days for routine milestone feedback), and coordinate any external specialist's availability.</li>
+</ul>
+<h3>15.3 Change control</h3>
+<p>The approved RFP, this proposal and agreed acceptance criteria form the baseline. Clarifications and fixes within that baseline are included. Material additions or changes to approved workflows, integrations, architecture or designs will be evaluated for schedule and cost impact and implemented only after written agreement through Upwork. Any ambiguity between documents will be resolved and recorded before the relevant work begins.</p>
+</section>
+<section class="chapter" aria-labelledby="16-about-increments-inc--relevant-experience"><h2 id="16-about-increments-inc--relevant-experience">16. About Increments Inc. &amp; Relevant Experience</h2>
+<p>Increments Inc. helps entrepreneurs and businesses turn digital product concepts into maintainable software solutions. The project will be led by Md. Shafiqul Islam, Founder &amp; CEO, with experience in full-stack development, product architecture, dashboard systems, database-driven workflows and commercial application delivery.</p>
+<p>As shared during the interview, Shafiqul has 15+ years of experience and 3,500+ tracked Upwork hours. Selected relevant portfolio references are below; these illustrate relevant design or engineering experience, not a claim that any existing product is identical to this RFP.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Relevance</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bariwala</td>
+<td>Landlord and tenant property management UI/UX concept; directly relevant domain design</td>
+<td><a href="https://www.figma.com/design/QlW1O37zjyleA4C3uAdnNp/Bariwala?node-id=3-7&amp;p=f&amp;t=GbNbQIX5lVDm3MmH-0">View Figma design</a></td>
+</tr>
+<tr>
+<td>Dokan</td>
+<td>Business-management dashboard UI/UX with accessible operational workflows</td>
+<td><a href="https://dribbble.com/shots/27738656-Dokan-Shop-Management-App-UI-UX-Design">View Dribbble case study</a></td>
+</tr>
+<tr>
+<td>BreezeBuy</td>
+<td>Multi-part commerce ecosystem including React seller dashboard, Django backend and Flutter app</td>
+<td>Project walkthrough available on request</td>
+</tr>
+<tr>
+<td>Abwaab</td>
+<td>Experience contributing to a commercial education product</td>
+<td><a href="https://abwaab.com/">abwaab.com</a></td>
+</tr>
+<tr>
+<td>Freeletics</td>
+<td>Experience contributing to a commercial digital fitness product</td>
+<td><a href="https://www.freeletics.com/">freeletics.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Company:</strong> <a href="https://incrementsinc.com/">incrementsinc.com</a><br>
+<strong>Professional profile:</strong> <a href="https://www.upwork.com/freelancers/~01e34bca53bb78e969">Upwork — Md. Shafiqul Islam</a></p>
+</section>
+<section class="chapter" aria-labelledby="17-proposal-acceptance--next-steps"><h2 id="17-proposal-acceptance--next-steps">17. Proposal Acceptance &amp; Next Steps</h2>
+<p>Upon agreement, the proposed next steps are to activate the Upwork contract, fund the first milestone (or the design-first M1a sub-milestone), provide client-owned account access and representative spreadsheet fields, and begin the architectural and Figma planning process.</p>
+<p>The optional AI assistant can be approved as a separate milestone at any later stage. Its selection is not a prerequisite for launching the core commercial product.</p>
+<p>This proposal remains subject to mutual agreement on Upwork. The client is invited to confirm the commercial scope, schedule and milestone structure, and any required clarifications before the first milestone begins.</p>
+<p><strong>Prepared by:</strong> Md. Shafiqul Islam<br>
+Founder &amp; CEO, Increments Inc.</p>
+</section>
+<section class="chapter" aria-labelledby="18-reference-documents--pricing-sources"><h2 id="18-reference-documents--pricing-sources">18. Reference Documents &amp; Pricing Sources</h2>
+<ul>
+<li>Client-provided <em>Property Management SaaS Platform — Final V1 Specification</em>, version 1.0, seven pages, Sections 1–8; supplied during the Upwork interview.</li>
+<li>Render pricing and compute plans: <a href="https://render.com/pricing">render.com/pricing</a> and <a href="https://render.com/docs/compute-plans">compute plans</a>.</li>
+<li>Cloudflare R2 storage pricing: <a href="https://developers.cloudflare.com/r2/pricing/">developers.cloudflare.com/r2/pricing</a>.</li>
+<li>Resend transactional email pricing: <a href="https://resend.com/pricing">resend.com/pricing</a>.</li>
+<li>OpenAI model pricing: <a href="https://platform.openai.com/pricing/">platform.openai.com/pricing</a> and <a href="https://developers.openai.com/api/docs/pricing">API pricing details</a>.</li>
+<li>Oman Ministry of Transport, Communications and Information Technology, personal data protection guidance: <a href="https://www.mtcit.gov.om/sectors/governance/personal">MTCIT — Personal Data Protection</a>.</li>
+</ul>
+<p>Provider pricing was consulted on 7 December 2026. The figures in this proposal are estimates and should be checked against selected plans, deployment regions and usage before procurement.</p>
+</section>
+<footer><a href="#overview">Back to overview ↑</a></footer>
+</main></div>
+</body></html>
