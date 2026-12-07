@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#103c39">
-<title>Commercial Property Management SaaS Platform · Software Requirements &amp; Specifications v1.5</title>
+<title>Commercial Property Management SaaS Platform · Software Requirements &amp; Specifications v1.6</title>
 <link rel="stylesheet" href="proposal.css?v=mobile-2">
 <script src="navigation.js?v=mobile-2" defer></script>
 </head>
@@ -60,10 +60,11 @@
 <p class="subtitle">Technical Architecture, Product Development &amp; Commercial Deployment Proposal</p></div></div>
 <section class="edition" aria-labelledby="srs-heading">
 <h2 id="srs-heading">Software Requirements &amp; Specifications</h2>
-<p>Version 1.5 &middot; <time datetime="2026-12-07">7 December 2026</time></p>
+<p>Version 1.6 &middot; <time datetime="2026-12-07">7 December 2026</time></p>
 <details id="version-history">
 <summary>Version history</summary>
 <ul>
+<li><strong>v1.6</strong> &middot; <time datetime="2026-12-07">7 December 2026</time> &mdash; Specified the Cloudflare website and Workers plans, R2 backups, monitoring and the revised V1 launch budget. <a href="https://github.com/increments-inc/cpm-saas-srs/tree/srs-v1.6">View this edition on GitHub</a>.</li>
 <li><strong>v1.5</strong> &middot; <time datetime="2026-12-07">7 December 2026</time> &mdash; Updated the backend, frontend hosting, email plans and launch budget for Supabase, Cloudflare and Resend. <a href="https://github.com/increments-inc/cpm-saas-srs/tree/srs-v1.5">View this edition on GitHub</a>.</li>
 <li><strong>v1.4</strong> &middot; <time datetime="2026-12-07">7 December 2026</time> &mdash; Clarified that the optional AI assistant is a separately agreed milestone. <a href="https://github.com/increments-inc/cpm-saas-srs/tree/srs-v1.4">View this edition on GitHub</a>.</li>
 <li><strong>v1.3</strong> &middot; <time datetime="2026-12-07">7 December 2026</time> &mdash; Aligned the SRS version in the browser title, edition header, and document details. <a href="https://github.com/increments-inc/cpm-saas-srs/tree/srs-v1.3">View this edition on GitHub</a>.</li>
@@ -76,7 +77,7 @@
 <dl class="metadata"><div><dt>Prepared for:</dt><dd>Khalid T.</dd></div>
 <div><dt>Prepared by:</dt><dd>MSI Shamim, Founder &amp; CEO — <a href="https://incrementsinc.com">Increments Inc.</a></dd></div>
 <div><dt>Date:</dt><dd>7 December 2026</dd></div>
-<div><dt>SRS version:</dt><dd>1.5</dd></div>
+<div><dt>SRS version:</dt><dd>1.6</dd></div>
 <div><dt>Status:</dt><dd>Submitted for review and approval</dd></div>
 <div><dt>On Going:</dt><dd><a href="https://www.upwork.com/freelancers/~01e34bca53bb78e969">Upwork LLC.</a></dd></div></dl>
 <div class="commercial"><div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
@@ -101,7 +102,7 @@
 </tr>
 <tr>
 <td>Estimated initial production infrastructure</td>
-<td>USD 54–62.50/month (USD 648–750/year), excluding AI and maintenance</td>
+<td>USD 51–52.50/month (USD 612–630/year), excluding AI and maintenance</td>
 </tr>
 <tr>
 <td>Ownership</td>
@@ -289,7 +290,7 @@
 <tr>
 <td>File storage</td>
 <td>Private Supabase Storage buckets</td>
-<td>Contracts, identity documents, receipts and backups as appropriate</td>
+<td>Original contracts, identity documents and receipts</td>
 </tr>
 <tr>
 <td>Automation</td>
@@ -313,14 +314,14 @@
 </tr>
 <tr>
 <td>Observability</td>
-<td>Structured logs, error tracking and health checks</td>
+<td>Cloudflare Workers Logs and metrics, Supabase logs and scheduled health checks</td>
 <td>Operational visibility and incident diagnosis</td>
 </tr>
 </tbody>
 </table></div>
 <p>The RFP recommends NestJS. This proposal uses Supabase for the backend, subject to client acceptance during architecture review. Specific package choices and supported versions will be recorded during architectural planning.</p>
 <h3>4.2 Architecture and deployment model</h3>
-<p>Cloudflare Workers serves the Next.js application. Supabase Auth identifies users, and PostgreSQL row-level security restricts access to workspace records. Database functions apply ledger changes in a single transaction. Server-side functions handle privileged operations and integrations. PostgreSQL is the authoritative source of structured data. Private object storage holds uploaded documents. Background tasks deliver notifications and perform scheduled checks without blocking normal application requests.</p>
+<p>The domain uses Cloudflare’s Free website plan for DNS, CDN and TLS. A separate Workers Paid subscription hosts the Next.js application in production. Supabase Auth identifies users, and PostgreSQL row-level security restricts access to workspace records. Database functions apply ledger changes in a single transaction. Server-side functions handle privileged operations and integrations. PostgreSQL is the authoritative source of structured data. Private Supabase Storage buckets hold uploaded documents. Supabase Cron schedules reminders for delivery through Resend.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Proposal table"><table>
 <thead>
 <tr>
@@ -342,8 +343,12 @@
 <td>Tenant-scoped records, transactions, audit history and job state</td>
 </tr>
 <tr>
-<td>Object storage</td>
+<td>Supabase Storage</td>
 <td>Private uploads and authorized, time-limited downloads</td>
+</tr>
+<tr>
+<td>Cloudflare R2 Standard</td>
+<td>Private backup bucket for encrypted database exports and independent copies of uploaded files</td>
 </tr>
 <tr>
 <td>Scheduled jobs / email</td>
@@ -458,13 +463,13 @@
 <li>Dependency and secret scanning, secure configuration review and patching of identified in-scope vulnerabilities before launch.</li>
 </ul>
 <h3>6.2 Privacy and hosting jurisdiction</h3>
-<p>Production infrastructure, storage, backups and email processing locations will be selected with the client before any real tenant data is uploaded. Oman's Personal Data Protection Law and its executive regulation impose conditions on personal-data transfers outside Oman, including consent and safeguards, with additional requirements for sensitive data where applicable. The client should confirm lawful processing, retention, notices, required approvals and hosting jurisdiction with qualified local counsel. Increments Inc. will implement agreed technical controls; this proposal is not a legal compliance certification.</p>
+<p>Before uploading real tenant data, the client will review and approve the Supabase project region, Cloudflare processing and R2 backup locations, and Resend email processing arrangements. Oman's Personal Data Protection Law and its executive regulation impose conditions on personal-data transfers outside Oman, including consent and safeguards, with additional requirements for sensitive data where applicable. The client should confirm lawful processing, retention, notices, required approvals and hosting jurisdiction with qualified local counsel. Increments Inc. will implement agreed technical controls; this proposal is not a legal compliance certification.</p>
 <p>Development and demo environments will use synthetic or appropriately anonymized data. Real customer records will not be sent to an AI provider for the base product.</p>
 <h3>6.3 Operational resilience</h3>
 <ul>
 <li>Separate staging and production configuration, with production data access restricted.</li>
-<li>Automated database backup policy and point-in-time recovery where supported by the selected plan; independent encrypted backup exports and a documented recovery procedure.</li>
-<li>Pre-launch restoration test, deployment rollback procedure, health checks and error alerts.</li>
+<li>Supabase Pro retains daily database backups for seven days. A scheduled job also writes encrypted database exports and copies of new or changed Supabase Storage files to a private R2 Standard bucket at least daily. Retain dated copies under the agreed retention policy so an accidental deletion can be recovered.</li>
+<li>Before launch, restore a database export and its corresponding documents in an isolated environment and verify that the restored records open the correct files. Document deployment rollback. Monitor Worker errors and Supabase jobs, and alert the operator if a backup fails or its last successful run exceeds 24 hours.</li>
 <li>Scheduled reminders use persistent job state, retry handling and duplicate-prevention keys; failed delivery attempts are logged for follow-up.</li>
 <li>Initial recovery targets proposed for approval: RPO up to 24 hours and RTO up to 8 hours for ordinary recoverable incidents, subject to provider capability, backup tests and availability of operational support. These are design targets, not a contractual uptime SLA.</li>
 </ul>
@@ -517,7 +522,7 @@
 </tr>
 <tr>
 <td>Reliability and security</td>
-<td>CI results, dependency scans, baseline load tests, recovery exercise and access-control regression checks</td>
+<td>CI results, dependency scans, baseline load tests, a tested database and document restore, backup alert checks and access-control regression checks</td>
 </tr>
 </tbody>
 </table></div>
@@ -635,7 +640,7 @@
 <section class="chapter" aria-labelledby="10-infrastructure--operating-cost-estimates"><h2 id="10-infrastructure--operating-cost-estimates">10. Infrastructure &amp; Operating Cost Estimates</h2>
 <h3>10.1 Development and launch budget</h3>
 <p>Development and testing use Supabase Free, local frontend development or Cloudflare Workers Free, and Resend Free. The expected platform subscription cost is $0 within the free quotas. Allow up to 500 MB of database data and 1 GB of files on Supabase Free. Resend Free supports 100 emails per day and 3,000 per month across authentication, invitations and reminder tests. Use a verified sending domain for delivery to test recipients.</p>
-<p>At launch, deploy the versioned migrations to a clean, client-owned Supabase Pro project and activate Resend Pro. Keep development local or in a separate Free organization because Supabase bills all projects in a Pro organization on that plan. The estimate assumes one low-traffic production deployment in the agreed hosting region.</p>
+<p>At launch, deploy the versioned migrations to a clean, client-owned Supabase Pro project and activate Resend Pro. Keep development local or in a separate Free organization because Supabase bills all projects in a Pro organization on that plan. The estimate covers one low-traffic production environment. The domain stays on Cloudflare’s Free website plan when Workers moves to Paid.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Production cost estimate"><table>
 <thead>
 <tr><th>Service</th><th>Production configuration</th><th style="text-align:right">Monthly estimate (USD)</th></tr>
@@ -648,7 +653,7 @@
 </tr>
 <tr>
 <td>Frontend hosting</td>
-<td>Cloudflare Workers Paid base subscription for Next.js</td>
+<td>Cloudflare Workers Paid for Next.js, scheduled backup processing and basic Worker logs and metrics</td>
 <td style="text-align:right">$5</td>
 </tr>
 <tr>
@@ -658,8 +663,8 @@
 </tr>
 <tr>
 <td>Backup exports and monitoring</td>
-<td>Allowance for document backups and monitoring beyond included services</td>
-<td style="text-align:right">$3–10</td>
+<td>Private Cloudflare R2 Standard bucket for database exports and file copies. Workers Logs and Supabase logs use the allowances in the plans above.</td>
+<td style="text-align:right">$0 additional within quotas</td>
 </tr>
 <tr>
 <td>Domain</td>
@@ -669,18 +674,18 @@
 <tr>
 <td><strong>Estimated monthly total</strong></td>
 <td>One production environment</td>
-<td style="text-align:right"><strong>$54–62.50</strong></td>
+<td style="text-align:right"><strong>$51–52.50</strong></td>
 </tr>
 <tr>
 <td><strong>Estimated annual total</strong></td>
 <td>12 months at the estimated usage</td>
-<td style="text-align:right"><strong>$648–750</strong></td>
+<td style="text-align:right"><strong>$612–630</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Supabase Pro includes seven days of daily database backups. Uploaded leases, receipts and identity documents require separate file backups. The estimate includes an allowance for those copies. Paid staging, usage overages, malware scanning and taxes may increase the total.</p>
+<p>The three production subscriptions total $50/month before domain renewal. R2 bills separately and includes 10 GB-month of Standard storage, 1 million Class A operations and 10 million Class B operations per month. All retained backup copies count toward storage. The estimate assumes backup transfers and logs also stay within the Supabase and Workers allowances. Paid staging, overages, malware scanning and taxes may increase the total.</p>
 <h3>10.2 Production growth and cost controls</h3>
-<p>Review database load, file storage, frontend traffic and email volume as usage grows. Additional always-on Supabase projects start at $10/month. Resend lists $0.90 per additional 1,000 emails with pay-as-you-go enabled. Increased compute, additional workers or staging may bring the growth-stage planning allowance to $150–300+/month, depending on measured usage.</p>
+<p>Track database load, Supabase egress, retained R2 storage, Worker usage and email volume as the service grows. Additional always-on Supabase projects start at $10/month. Resend lists $0.90 per additional 1,000 emails with pay-as-you-go enabled. Increased compute, additional workers or staging may bring the growth-stage planning allowance to $150–300+/month, depending on measured usage.</p>
 <p>Client-owned provider accounts will receive billing alerts where supported. Paid services will be provisioned with client approval, and production-grade resources activated when needed. The client pays infrastructure providers directly. Ongoing managed maintenance and operational response are not included after the warranty period unless contracted separately.</p>
 </section>
 <section class="chapter" aria-labelledby="11-optional-ai-property-management-assistant"><h2 id="11-optional-ai-property-management-assistant">11. Optional AI Property Management Assistant</h2>
@@ -767,7 +772,7 @@
 <td style="text-align:right">1</td>
 <td>Full ownership from Day 1</td>
 <td>Yes</td>
-<td>Client-owned GitHub, hosting and PostgreSQL accounts from initiation; actual paid production resources activated as agreed.</td>
+<td>Client-owned GitHub, Supabase, Cloudflare, Resend and domain accounts from initiation. Paid production services activate with client approval.</td>
 </tr>
 <tr>
 <td style="text-align:right">2</td>
@@ -859,7 +864,7 @@
 </tr>
 <tr>
 <td>Proposed Tech Stack</td>
-<td>Next.js on Cloudflare Workers, Supabase (PostgreSQL, Auth, Storage and functions), Resend and GitHub CI/CD</td>
+<td>Next.js on Cloudflare Workers, Supabase for the backend and primary storage, Cloudflare R2 for backups, Resend for email and GitHub CI/CD</td>
 </tr>
 <tr>
 <td>Total Estimated Timeline</td>
@@ -899,14 +904,14 @@
 <section class="chapter" aria-labelledby="14-ownership-documentation-handover--warranty"><h2 id="14-ownership-documentation-handover--warranty">14. Ownership, Documentation, Handover &amp; Warranty</h2>
 <h3>14.1 Ownership and accounts</h3>
 <p>The client retains 100% ownership of the project-specific deliverables upon payment under the agreed Upwork contract, including source code, Figma design deliverables, database structure and documentation. Third-party open-source libraries remain governed by their respective licenses. No exclusive ownership of third-party libraries or services is implied.</p>
-<p>The client will create or designate GitHub, hosting, database, object storage, domain/DNS and transactional email accounts, with the developer invited through individual access permissions. The repository and infrastructure setup will be client-owned from Day 1; paid resources are activated with approval. No production account will depend on the developer's personal subscription or payment method.</p>
+<p>The client will create or designate GitHub, Supabase, Cloudflare, Resend and domain registrar accounts, with the developer invited through individual access permissions. The repository and infrastructure setup will be client-owned from Day 1; paid resources are activated with approval. No production account will depend on the developer's personal subscription or payment method.</p>
 <h3>14.2 Final handover package</h3>
 <ul>
 <li>Complete frontend/backend source repositories, versioned migrations and dependency manifests.</li>
 <li>Figma source/design system and editable project-specific assets.</li>
 <li>Architecture overview, entity relationship diagram and API documentation.</li>
 <li>Setup instructions, environment variable templates without embedded secrets, deployment configuration and operational runbook.</li>
-<li>Backup, recovery and rollback instructions, test results, known limitations and release notes.</li>
+<li>R2 backup schedule and retention settings, database and document restore instructions, monitoring and alert configuration, rollback instructions, test results, known limitations and release notes.</li>
 <li>Admin and landlord user guidance, Excel templates and a handover walkthrough.</li>
 <li>Client-controlled credentials, configuration and data export instructions; removal or reduction of developer access upon completion as requested.</li>
 </ul>
@@ -979,7 +984,7 @@ Founder &amp; CEO, <a href="https://incrementsinc.com">Increments Inc.</a></p>
 <ul>
 <li>Client-provided <em>Property Management SaaS Platform — Final V1 Specification</em>, version 1.0, seven pages, Sections 1–8; supplied during the Upwork interview.</li>
 <li><a href="https://supabase.com/pricing">Supabase plans and quotas</a>, <a href="https://supabase.com/docs/guides/platform/billing-on-supabase">organization billing</a> and <a href="https://supabase.com/docs/guides/platform/backups">backup coverage</a>.</li>
-<li><a href="https://developers.cloudflare.com/workers/platform/pricing/">Cloudflare Workers pricing</a>.</li>
+<li><a href="https://www.cloudflare.com/en-gb/plans/">Cloudflare website plans</a>, <a href="https://developers.cloudflare.com/workers/platform/pricing/">Workers and logging allowances</a> and <a href="https://developers.cloudflare.com/r2/pricing/">R2 Standard pricing</a>.</li>
 <li>Resend transactional email pricing: <a href="https://resend.com/pricing">resend.com/pricing</a>.</li>
 <li>OpenAI model pricing: <a href="https://platform.openai.com/pricing/">platform.openai.com/pricing</a> and <a href="https://developers.openai.com/api/docs/pricing">API pricing details</a>.</li>
 <li>Oman Ministry of Transport, Communications and Information Technology, personal data protection guidance: <a href="https://www.mtcit.gov.om/sectors/governance/personal">MTCIT — Personal Data Protection</a>.</li>
