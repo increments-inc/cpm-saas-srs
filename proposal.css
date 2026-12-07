@@ -66,7 +66,6 @@ main, h2[id] { scroll-margin-top: calc(var(--top) + 20px); }
 .metadata { display: grid; grid-template-columns: 1fr 1.55fr 1fr; gap: 18px 22px; padding: 25px 0; margin: 0; }
 .metadata dt { font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 3px; }
 .metadata dd { margin: 0; font-size: 14px; line-height: 1.5; }
-.metadata div:last-child { grid-column: span 2; }
 .commercial { margin-bottom: 35px; }
 .table-scroll { overflow-x: auto; margin: 16px 0; border: 1px solid var(--rule); border-radius: 7px; background: #fff; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.55; }
@@ -108,7 +107,7 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0; font-size: 14px; }
   .cover h1 { font-size: clamp(34px,8vw,44px); max-width: 16ch; }
   .confidential { font-size: 9px; }
   .metadata { grid-template-columns: 1fr 1fr; gap: 15px; }
-  .metadata div:nth-child(2), .metadata div:last-child { grid-column: 1 / -1; }
+  .metadata div:nth-child(2), .metadata div:nth-child(n+5) { grid-column: 1 / -1; }
   .metadata div:first-child { grid-column: 1 / -1; }
   .chapter { padding: 25px 0; }
   .chapter h3 { font-size: 18px; }
