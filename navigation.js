@@ -4,6 +4,8 @@ const links = [...menu.querySelectorAll('a[href^="#"]')];
 const headings = links.map(link => document.getElementById(link.hash.slice(1)));
 const mobileButton = document.querySelector('.mobile-view');
 const mobileDialog = document.querySelector('#mobile-dialog');
+const languageSwitch = document.querySelector('.language-switch');
+const alternatePage = languageSwitch.getAttribute('href');
 let activeLink = links[0];
 let pending = false;
 
@@ -17,6 +19,7 @@ function updateSection() {
   const index = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= offset);
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   const link = atEnd ? links.at(-1) : links[Math.max(0, index)];
+  languageSwitch.href = link === links[0] ? alternatePage : alternatePage + link.hash;
   if (link === activeLink) return;
   activeLink.removeAttribute('aria-current');
   link.setAttribute('aria-current', 'location');
