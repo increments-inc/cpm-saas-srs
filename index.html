@@ -12,8 +12,17 @@
 <a class="skip" href="#overview">Skip to proposal</a>
 <header class="mast"><div class="mast-inner">
 <a class="brand" href="#overview" aria-label="Increments Inc. — proposal overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Increments Inc.</a>
-<div class="tools"><button class="print" type="button" hidden aria-label="Print proposal">Print<span class="action-detail"> proposal</span></button></div>
+<div class="tools"><button class="mobile-view" type="button" hidden aria-haspopup="dialog" aria-controls="mobile-dialog">Mobile view</button></div>
 </div></header>
+<dialog class="mobile-dialog" id="mobile-dialog" aria-labelledby="mobile-title" aria-describedby="mobile-instructions">
+  <h2 id="mobile-title">Open on your phone</h2>
+  <p id="mobile-instructions">Scan the QR code with your phone’s camera to open the SRS in your browser.</p>
+  <img src="mobile-qr.png" width="246" height="246" alt="QR code linking to the public SRS">
+  <div class="dialog-actions">
+    <a href="https://increments-inc.github.io/cpm-saas-srs/">Open the SRS</a>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </div>
+</dialog>
 <div class="layout">
 <aside><nav aria-label="Proposal navigation">
 <h2 class="nav-title">Table of Contents</h2>

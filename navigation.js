@@ -2,7 +2,8 @@ const menu = document.querySelector('.nav-menu');
 const compact = window.matchMedia('(max-width: 900px)');
 const links = [...menu.querySelectorAll('a[href^="#"]')];
 const headings = links.map(link => document.getElementById(link.hash.slice(1)));
-const printButton = document.querySelector('.print');
+const mobileButton = document.querySelector('.mobile-view');
+const mobileDialog = document.querySelector('#mobile-dialog');
 let activeLink = links[0];
 let pending = false;
 
@@ -43,8 +44,8 @@ menu.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
-printButton.hidden = false;
-printButton.addEventListener('click', () => window.print());
+mobileButton.hidden = false;
+mobileButton.addEventListener('click', () => mobileDialog.showModal());
 window.addEventListener('scroll', queueUpdate, { passive: true });
 window.addEventListener('resize', queueUpdate);
 window.addEventListener('pageshow', queueUpdate);
