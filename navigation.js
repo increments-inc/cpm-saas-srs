@@ -44,8 +44,13 @@ menu.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
-mobileButton.hidden = false;
-mobileButton.addEventListener('click', () => mobileDialog.showModal());
+if (typeof mobileDialog.showModal === 'function') {
+  mobileButton.setAttribute('aria-haspopup', 'dialog');
+  mobileButton.form.addEventListener('submit', event => {
+    event.preventDefault();
+    mobileDialog.showModal();
+  });
+}
 window.addEventListener('scroll', queueUpdate, { passive: true });
 window.addEventListener('resize', queueUpdate);
 window.addEventListener('pageshow', queueUpdate);
